@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr TM Mphahlele Medical Services | Holistic HealthCare Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d2b45;
+      --teal: #1a6b5a;
+      --teal-light: #2a9178;
+      --teal-pale: #e8f5f2;
+      --gold: #c9a84c;
+      --gold-light: #f0d896;
+      --white: #fafcfb;
+      --off-white: #f2f7f5;
+      --text: #1a2e28;
+      --muted: #5a7a70;
+      --border: #c8ddd8;
+      --error: #c0392b;
+      --success: #27ae60;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13, 43, 69, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+    }
+    .nav-logo .logo-circle {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: white; font-weight: 700;
+      border: 2px solid var(--gold);
+    }
+    .nav-logo span {
+      color: white; font-family: 'Playfair Display', serif;
+      font-size: 1rem; line-height: 1.2;
+    }
+    .nav-logo span small {
+      display: block; font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem; font-weight: 300; color: var(--gold-light);
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--teal-light); color: white !important;
+      padding: 8px 20px; border-radius: 50px; font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--navy) 0%, #0f3d30 55%, #0d4a3a 100%);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: 70px;
+    }
+    .hero-bg-circles {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .hero-bg-circles span {
+      position: absolute; border-radius: 50%;
+      background: rgba(42,145,120,0.08);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero-bg-circles span:nth-child(1) { width:600px;height:600px;top:-150px;right:-100px;animation-delay:0s; }
+    .hero-bg-circles span:nth-child(2) { width:400px;height:400px;bottom:0;left:-100px;animation-delay:2s; }
+    .hero-bg-circles span:nth-child(3) { width:200px;height:200px;top:40%;left:30%;animation-delay:4s;background:rgba(201,168,76,0.06); }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:0.7} 50%{transform:scale(1.08);opacity:1} }
+
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; padding: 4rem 2rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+      position: relative; z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light); padding: 6px 16px; border-radius: 50px;
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content:'✦'; color: var(--gold); }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: white; line-height: 1.1; margin-bottom: 1.2rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-title em { color: var(--gold); font-style: normal; }
+
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.7);
+      line-height: 1.7; margin-bottom: 2rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-stats {
+      display: flex; gap: 2rem; margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 700; }
+    .stat-lbl { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      color: white; padding: 14px 32px; border-radius: 50px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      border: none; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(42,145,120,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(42,145,120,0.5); }
+
+    .btn-outline {
+      background: transparent; color: white;
+      padding: 14px 32px; border-radius: 50px;
+      text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      border: 1px solid rgba(255,255,255,0.3); cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+
+    .hero-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(16px); border-radius: 24px; padding: 2.5rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .doctor-info { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .doctor-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; border: 3px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .doctor-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: white; }
+    .doctor-creds { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+    .doctor-reg { font-size: 0.75rem; color: var(--gold-light); margin-top: 2px; }
+
+    .quick-services {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+    }
+    .qs-item {
+      background: rgba(255,255,255,0.06); border-radius: 12px;
+      padding: 0.8rem; display: flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .qs-icon { font-size: 1.2rem; }
+    .qs-label { font-size: 0.78rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+    .consult-badge {
+      margin-top: 1.5rem; padding: 1rem 1.2rem;
+      background: rgba(42,145,120,0.2); border-radius: 12px;
+      border-left: 3px solid var(--teal-light);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .consult-badge-icon { font-size: 1.4rem; }
+    .consult-badge-text { font-size: 0.82rem; color: rgba(255,255,255,0.85); }
+    .consult-badge-text strong { color: white; display: block; margin-bottom: 2px; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--teal-light); font-weight: 600; margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-tag::before { content:''; display:block; width:24px; height:2px; background:var(--teal-light); }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--navy); margin-bottom: 1rem; line-height: 1.2;
+    }
+    .section-sub { font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.7; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--off-white); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .service-card {
+      background: white; border-radius: 20px; padding: 2rem;
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content:''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal-light), var(--teal));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); border-color: var(--teal-light); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .service-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 0.5rem; }
+    .service-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── FEES ── */
+    #fees { background: var(--navy); }
+    #fees .section-title { color: white; }
+    #fees .section-sub { color: rgba(255,255,255,0.6); }
+    #fees .section-tag { color: var(--gold); }
+    #fees .section-tag::before { background: var(--gold); }
+    .fees-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .fee-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px; padding: 2rem; text-align: center;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .fee-card:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); }
+    .fee-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .fee-type { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: white; margin-bottom: 0.5rem; }
+    .fee-amount { font-size: 2.5rem; font-weight: 700; color: var(--gold); }
+    .fee-desc { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 0.5rem; }
+    .fee-payment {
+      margin-top: 2rem; padding: 1.5rem;
+      background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 16px; text-align: center;
+    }
+    .fee-payment p { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+    .fee-payment strong { color: var(--gold); }
+
+    /* ── HOURS ── */
+    #hours { background: var(--teal-pale); }
+    .hours-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;
+    }
+    .hours-card {
+      background: white; border-radius: 20px; padding: 2rem;
+      border: 1px solid var(--border);
+    }
+    .hours-day { font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; }
+    .hours-time { color: var(--teal-light); font-size: 1.1rem; font-weight: 600; font-family: 'Playfair Display', serif; }
+    .hours-row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+    .hours-row:last-child { border-bottom: none; }
+
+    /* ── BOOKING ── */
+    #booking { background: white; }
+    .booking-wrap {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; margin-top: 3rem;
+    }
+    .booking-info h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem;
+      color: var(--navy); margin-bottom: 1rem;
+    }
+    .booking-info p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .contact-methods { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-method {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0.9rem 1.2rem; border-radius: 12px;
+      background: var(--teal-pale); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .contact-method:hover { border-color: var(--teal-light); }
+    .contact-method-icon { font-size: 1.3rem; }
+    .contact-method-label { font-size: 0.78rem; color: var(--muted); }
+    .contact-method-val { font-size: 0.9rem; font-weight: 600; color: var(--navy); }
+
+    /* ── FORM ── */
+    .booking-form-card {
+      background: var(--off-white); border-radius: 24px;
+      padding: 2.5rem; border: 1px solid var(--border);
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      color: var(--navy); margin-bottom: 0.5rem;
+    }
+    .form-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--navy); margin-bottom: 0.4rem; letter-spacing: 0.04em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid var(--border); border-radius: 12px;
+      background: white; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none; appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal-light);
+      box-shadow: 0 0 0 3px rgba(42,145,120,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    /* Calendar */
+    .calendar-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+      margin-bottom: 0.8rem;
+    }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .cal-month { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--navy); }
+    .cal-nav {
+      background: none; border: 1px solid var(--border); border-radius: 8px;
+      width: 32px; height: 32px; cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--navy); transition: background 0.2s;
+    }
+    .cal-nav:hover { background: var(--teal-pale); }
+    .cal-day-name { font-size: 0.68rem; text-align: center; color: var(--muted); font-weight: 600; padding: 4px 0; }
+    .cal-day {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      border-radius: 8px; font-size: 0.8rem; cursor: pointer;
+      border: 1.5px solid transparent; transition: all 0.15s;
+      color: var(--text);
+    }
+    .cal-day:hover:not(.disabled):not(.empty) { border-color: var(--teal-light); background: var(--teal-pale); }
+    .cal-day.selected { background: var(--teal-light) !important; color: white !important; border-color: var(--teal-light) !important; }
+    .cal-day.today { font-weight: 700; color: var(--teal); }
+    .cal-day.disabled { color: #ccc; cursor: not-allowed; background: #f7f7f7; }
+    .cal-day.available { background: rgba(42,145,120,0.08); }
+    .cal-day.empty { cursor: default; }
+
+    .time-slots {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 0.5rem;
+    }
+    .time-slot {
+      padding: 8px 4px; text-align: center; border-radius: 10px;
+      border: 1.5px solid var(--border); font-size: 0.78rem;
+      cursor: pointer; transition: all 0.15s; background: white;
+      color: var(--text); font-weight: 500;
+    }
+    .time-slot:hover { border-color: var(--teal-light); background: var(--teal-pale); }
+    .time-slot.selected { background: var(--teal-light); color: white; border-color: var(--teal-light); }
+    .time-slot.booked { background: #f5f5f5; color: #bbb; cursor: not-allowed; text-decoration: line-through; }
+
+    .form-submit {
+      width: 100%; padding: 16px; border-radius: 50px;
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      color: white; font-family: 'DM Sans', sans-serif; font-size: 1rem;
+      font-weight: 700; border: none; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(42,145,120,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.04em; margin-top: 1rem;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(42,145,120,0.45); }
+
+    .alert {
+      padding: 1rem 1.2rem; border-radius: 12px;
+      font-size: 0.88rem; display: none; margin-top: 1rem;
+    }
+    .alert.success { background: #e8f8ef; border: 1px solid #a3d9b1; color: var(--success); display: flex; align-items: center; gap: 8px; }
+    .alert.error { background: #fdf0ef; border: 1px solid #f5b7b1; color: var(--error); display: flex; align-items: center; gap: 8px; }
+
+    /* ── VIRTUAL CONSULT ── */
+    #virtual { background: var(--teal-pale); }
+    .virtual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .virtual-card {
+      background: white; border-radius: 20px; padding: 1.8rem;
+      text-align: center; border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .virtual-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.07); }
+    .virtual-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .virtual-name { font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+    .virtual-desc { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 4rem 2rem 2rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand { }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: white; margin-bottom: 0.8rem; }
+    .footer-tagline { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+    .footer-contact-item { display: flex; align-items: center; gap: 8px; margin-bottom: 0.6rem; font-size: 0.85rem; }
+    .footer-heading { font-family: 'Playfair Display', serif; color: white; font-size: 1rem; margin-bottom: 1rem; }
+    .footer-list { list-style: none; }
+    .footer-list li { font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.5rem; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+    .footer-gold { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-card { order: -1; }
+      .booking-wrap { grid-template-columns: 1fr; }
+      .hours-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Availability legend */
+    .legend { display: flex; gap: 1rem; margin-top: 0.5rem; }
+    .legend-item { display: flex; align-items: center; gap: 4px; font-size: 0.72rem; color: var(--muted); }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .legend-dot.avail { background: rgba(42,145,120,0.5); }
+    .legend-dot.sel { background: var(--teal-light); }
+    .legend-dot.dis { background: #ccc; }
+
+    .slot-label { font-size: 0.78rem; color: var(--muted); margin: 0.8rem 0 0.4rem; font-weight: 600; }
+    .no-slots { font-size: 0.85rem; color: var(--muted); padding: 1rem; text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-circle">🏥</div>
+    <span>Dr TM Mphahlele<small>Medical Services (Pty) Ltd</small></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#fees">Fees</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#virtual">Virtual</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circles">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Holistic Health Care Services</div>
+      <h1 class="hero-title">Holistic <em>HealthCare</em> Solutions</h1>
+      <p class="hero-sub">Healthcare at your convenience — whether in-person, virtual, or at your doorstep. Compassionate, comprehensive, and accessible care for you and your family.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">R350</div>
+          <div class="stat-lbl">Online Consult</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">R550</div>
+          <div class="stat-lbl">House Visit</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">R200</div>
+          <div class="stat-lbl">Chronic Care</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">📅 Book Appointment</a>
+        <a href="tel:0604026590" class="btn-outline">📞 Call Now</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="doctor-info">
+        <div class="doctor-avatar">👨‍⚕️</div>
+        <div>
+          <div class="doctor-name">Dr Tsholo Mphahlele</div>
+          <div class="doctor-creds">BSc, MBChB (Pret)</div>
+          <div class="doctor-reg">MP 0995398 · PR No. 1330829</div>
+        </div>
+      </div>
+      <div class="quick-services">
+        <div class="qs-item"><span class="qs-icon">🧠</span><span class="qs-label">Mental Health</span></div>
+        <div class="qs-item"><span class="qs-icon">💊</span><span class="qs-label">Addiction Medicine</span></div>
+        <div class="qs-item"><span class="qs-icon">❤️</span><span class="qs-label">Chronic Care</span></div>
+        <div class="qs-item"><span class="qs-icon">🩺</span><span class="qs-label">Acute Care</span></div>
+        <div class="qs-item"><span class="qs-icon">🧬</span><span class="qs-label">HIV / BP / HGT</span></div>
+        <div class="qs-item"><span class="qs-icon">📋</span><span class="qs-label">PDP / SASSA</span></div>
+      </div>
+      <div class="consult-badge">
+        <div class="consult-badge-icon">🌐</div>
+        <div class="consult-badge-text">
+          <strong>Virtual &amp; House Visits Available</strong>
+          Zoom · Teams · WhatsApp · Phone Calls
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Our Services</div>
+      <h2 class="section-title">Comprehensive Care,<br>Holistically Delivered</h2>
+      <p class="section-sub">We offer a wide range of medical services designed to address your physical, mental, and administrative health needs.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🧠</div>
+        <div class="service-name">Mental Health</div>
+        <div class="service-desc">Compassionate support for anxiety, depression, stress management, and overall psychological wellbeing.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💊</div>
+        <div class="service-name">Addiction Medicine</div>
+        <div class="service-desc">Evidence-based treatment and counselling for substance use disorders and addiction recovery.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⚡</div>
+        <div class="service-name">Acute Care</div>
+        <div class="service-desc">Prompt medical attention for sudden illness, infections, injuries, and urgent health concerns.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">❤️</div>
+        <div class="service-name">Chronic Care</div>
+        <div class="service-desc">Ongoing management of chronic conditions including diabetes, hypertension, and heart disease.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🧬</div>
+        <div class="service-name">HIV / BP / HGT / HB</div>
+        <div class="service-desc">HIV care, blood pressure monitoring, glucose testing, and haemoglobin screening.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔬</div>
+        <div class="service-name">Urinalysis Screening</div>
+        <div class="service-desc">Comprehensive urine analysis for infection detection, kidney health, and metabolic disorders.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏃</div>
+        <div class="service-name">Medical Assessment / Fitness</div>
+        <div class="service-desc">Pre-employment and fitness medicals, sports assessments, and general health evaluations.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📋</div>
+        <div class="service-name">PDP / SASSA Forms</div>
+        <div class="service-desc">Assistance with professional driver's permit medicals, SASSA grant medical reports, and official documentation.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">👶</div>
+        <div class="service-name">Family Planning</div>
+        <div class="service-desc">Contraception counselling, reproductive health guidance, and family planning support.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔗</div>
+        <div class="service-name">Specialist Referral</div>
+        <div class="service-desc">Coordinated referrals to trusted specialists when advanced or subspecialty care is required.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEES -->
+<section id="fees">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Transparent Pricing</div>
+      <h2 class="section-title">Clear, Affordable Fees</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.6)">No hidden charges. Simple, fair pricing for quality healthcare.</p>
+    </div>
+    <div class="fees-grid">
+      <div class="fee-card reveal">
+        <div class="fee-icon">💻</div>
+        <div class="fee-type">Online Consultation</div>
+        <div class="fee-amount">R350</div>
+        <div class="fee-desc">Zoom · Teams · WhatsApp · Calls</div>
+      </div>
+      <div class="fee-card reveal">
+        <div class="fee-icon">🏠</div>
+        <div class="fee-type">House Visit</div>
+        <div class="fee-amount">R550</div>
+        <div class="fee-desc">Doctor comes to you</div>
+      </div>
+      <div class="fee-card reveal">
+        <div class="fee-icon">❤️</div>
+        <div class="fee-type">Chronic Care</div>
+        <div class="fee-amount">R200</div>
+        <div class="fee-desc">Ongoing management visits</div>
+      </div>
+    </div>
+    <div class="fee-payment reveal">
+      <p>💳 We accept <strong>EFT · Cash · Medical Aids</strong> — contact us to confirm your medical aid acceptance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Practice Hours</div>
+      <h2 class="section-title">When We're Available</h2>
+      <p class="section-sub">We work extended hours to fit around your schedule — including Saturdays and public holidays.</p>
+    </div>
+    <div class="hours-grid">
+      <div class="hours-card reveal">
+        <div class="hours-row"><div><div class="hours-day">Monday – Friday</div><div style="font-size:0.8rem;color:var(--muted)">Weekdays</div></div><div class="hours-time">12:00 – 20:00</div></div>
+        <div class="hours-row"><div><div class="hours-day">Saturday</div><div style="font-size:0.8rem;color:var(--muted)">Weekend</div></div><div class="hours-time">10:00 – 18:00</div></div>
+        <div class="hours-row"><div><div class="hours-day">Sunday &amp; Public Holidays</div><div style="font-size:0.8rem;color:var(--muted)">Selected dates</div></div><div class="hours-time">08:00 – 12:00</div></div>
+      </div>
+      <div class="hours-card reveal">
+        <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:1rem;">Consultation Modes</h3>
+        <div class="hours-row"><div class="hours-day">🎥 Zoom / Teams</div><div style="color:var(--teal-light);font-weight:600;">Available</div></div>
+        <div class="hours-row"><div class="hours-day">💬 WhatsApp</div><div style="color:var(--teal-light);font-weight:600;">Available</div></div>
+        <div class="hours-row"><div class="hours-day">📞 Phone Calls</div><div style="color:var(--teal-light);font-weight:600;">Available</div></div>
+        <div class="hours-row"><div class="hours-day">🏠 House Visits</div><div style="color:var(--teal-light);font-weight:600;">Available</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL CONSULT -->
+<section id="virtual">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Virtual &amp; Remote Care</div>
+      <h2 class="section-title">Healthcare at<br>Your Convenience</h2>
+      <p class="section-sub">Connect with Dr Mphahlele from the comfort of your home using your preferred platform.</p>
+    </div>
+    <div class="virtual-grid">
+      <div class="virtual-card reveal">
+        <div class="virtual-icon">📹</div>
+        <div class="virtual-name">Zoom</div>
+        <div class="virtual-desc">Video consultation with screen sharing and clear audio</div>
+      </div>
+      <div class="virtual-card reveal">
+        <div class="virtual-icon">💼</div>
+        <div class="virtual-name">Microsoft Teams</div>
+        <div class="virtual-desc">Professional video consultation on Teams</div>
+      </div>
+      <div class="virtual-card reveal">
+        <div class="virtual-icon">📱</div>
+        <div class="virtual-name">WhatsApp</div>
+        <div class="virtual-desc">Convenient voice and video calls via WhatsApp</div>
+      </div>
+      <div class="virtual-card reveal">
+        <div class="virtual-icon">📞</div>
+        <div class="virtual-name">Phone Call</div>
+        <div class="virtual-desc">Traditional voice consultation — simple and accessible</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Appointments</div>
+      <h2 class="section-title">Book Your<br>Consultation Today</h2>
+      <p class="section-sub">Choose your preferred date, time, and consultation type. We'll confirm your booking within 30 minutes.</p>
+    </div>
+    <div class="booking-wrap">
+      <div class="booking-info reveal">
+        <h3>Get in Touch</h3>
+        <p>Book online or contact us directly via any of the channels below. We strive to accommodate urgent consultations as quickly as possible.</p>
+        <div class="contact-methods">
+          <a href="mailto:drtmphahlele@outlook.com" class="contact-method">
+            <span class="contact-method-icon">✉️</span>
+            <div>
+              <div class="contact-method-label">Email</div>
+              <div class="contact-method-val">drtmphahlele@outlook.com</div>
+            </div>
+          </a>
+          <a href="tel:0604026590" class="contact-method">
+            <span class="contact-method-icon">📞</span>
+            <div>
+              <div class="contact-method-label">Phone / WhatsApp</div>
+              <div class="contact-method-val">060 402 6590</div>
+            </div>
+          </a>
+          <a href="https://wa.me/27604026590" target="_blank" class="contact-method">
+            <span class="contact-method-icon">💬</span>
+            <div>
+              <div class="contact-method-label">WhatsApp Chat</div>
+              <div class="contact-method-val">Message us now</div>
+            </div>
+          </a>
+        </div>
+        <div style="margin-top:1.5rem;padding:1.2rem;background:var(--teal-pale);border-radius:14px;border:1px solid var(--border)">
+          <p style="font-size:0.82rem;color:var(--navy);font-weight:600;margin-bottom:0.4rem;">🔒 Privacy Assured</p>
+          <p style="font-size:0.8rem;color:var(--muted)">Your personal and medical information is handled with strict confidentiality in accordance with POPIA and medical ethics.</p>
+        </div>
+      </div>
+
+      <div class="booking-form-card reveal">
+        <div class="form-title">Request Appointment</div>
+        <div class="form-sub">Fill in your details and preferred time — we'll confirm shortly.</div>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="fname" placeholder="Thabo" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="lname" placeholder="Mokoena" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone / WhatsApp *</label>
+              <input type="tel" id="phone" placeholder="060 123 4567" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="email" placeholder="your@email.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Consultation Type *</label>
+              <select id="consultType" required>
+                <option value="">Select type…</option>
+                <option value="online">Online Consultation (R350)</option>
+                <option value="house">House Visit (R550)</option>
+                <option value="chronic">Chronic Care (R200)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Service Needed</label>
+              <select id="service">
+                <option value="">Select service…</option>
+                <option>Mental Health</option>
+                <option>Addiction Medicine</option>
+                <option>Acute Care</option>
+                <option>Chronic Care</option>
+                <option>HIV / BP / HGT / HB Screening</option>
+                <option>Urinalysis Screening</option>
+                <option>Medical Assessment / Fitness</option>
+                <option>PDP / SASSA Forms</option>
+                <option>Family Planning</option>
+                <option>Specialist Referral</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Calendar -->
+          <div class="form-group">
+            <label>Select Date *</label>
+            <div id="calendar" style="background:white;border:1.5px solid var(--border);border-radius:12px;padding:1rem;"></div>
+            <div class="legend">
+              <div class="legend-item"><div class="legend-dot avail"></div>Available</div>
+              <div class="legend-item"><div class="legend-dot sel"></div>Selected</div>
+              <div class="legend-item"><div class="legend-dot dis"></div>Unavailable</div>
+            </div>
+          </div>
+
+          <!-- Time Slots -->
+          <div class="form-group" id="timeSlotSection" style="display:none">
+            <label>Select Time *</label>
+            <div class="slot-label" id="slotDayLabel"></div>
+            <div class="time-slots" id="timeSlots"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Additional Notes</label>
+            <textarea id="notes" placeholder="Describe your symptoms or any additional information…"></textarea>
+          </div>
+
+          <div class="alert success" id="successAlert">✅ Booking request sent! We'll confirm your appointment within 30 minutes.</div>
+          <div class="alert error" id="errorAlert">⚠️ Please fill in all required fields.</div>
+
+          <button type="submit" class="form-submit">📅 Confirm Appointment Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Dr TM Mphahlele Medical Services</div>
+        <div class="footer-tagline">Compassionate Care · Holistic Approach · Better Health<br>Providing accessible, patient-centered healthcare for all.</div>
+        <div class="footer-contact-item">📧 drtmphahlele@outlook.com</div>
+        <div class="footer-contact-item">📞 060 402 6590</div>
+        <div class="footer-contact-item" style="color:var(--gold)">MP 0995398 · PR No. 1330829</div>
+      </div>
+      <div>
+        <div class="footer-heading">Services</div>
+        <ul class="footer-list">
+          <li>Mental Health</li>
+          <li>Addiction Medicine</li>
+          <li>Acute &amp; Chronic Care</li>
+          <li>HIV / BP / HGT Screening</li>
+          <li>PDP / SASSA Forms</li>
+          <li>Family Planning</li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Practice Hours</div>
+        <ul class="footer-list">
+          <li>Mon–Fri: 12:00–20:00</li>
+          <li>Saturday: 10:00–18:00</li>
+          <li>Sun &amp; Pub Hols: 08:00–12:00</li>
+        </ul>
+        <div class="footer-heading" style="margin-top:1.5rem">Quick Links</div>
+        <ul class="footer-list">
+          <li><a href="#booking" style="color:var(--gold);text-decoration:none;">Book Appointment</a></li>
+          <li><a href="#services" style="color:inherit;text-decoration:none;">Services</a></li>
+          <li><a href="#fees" style="color:inherit;text-decoration:none;">Fees &amp; Payments</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider" />
+    <div class="footer-bottom">
+      <span>© 2025 Dr TM Mphahlele Medical Services (Pty) Ltd. All rights reserved.</span>
+      <span class="footer-gold">Holistic Health Care Services</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+/* ── CALENDAR ── */
+const DAYS = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+// Simulated booked slots: date string → array of booked times
+const BOOKED = {
+  // Example pre-booked slots
+  [fmt(new Date())]: ['12:00','13:00'],
+};
+
+// Practice hours by weekday (0=Sun,1=Mon,...,6=Sat)
+const HOURS_BY_DAY = {
+  0: { start: 8, end: 12 },   // Sun
+  1: { start: 12, end: 20 },  // Mon
+  2: { start: 12, end: 20 },
+  3: { start: 12, end: 20 },
+  4: { start: 12, end: 20 },
+  5: { start: 12, end: 20 },
+  6: { start: 10, end: 18 },  // Sat
+};
+
+function fmt(d) { return d.toISOString().split('T')[0]; }
+
+let selectedDate = null;
+let selectedTime = null;
+let viewYear, viewMonth;
+
+const now = new Date();
+viewYear = now.getFullYear();
+viewMonth = now.getMonth();
+
+function generateTimeSlots(dayOfWeek) {
+  const h = HOURS_BY_DAY[dayOfWeek];
+  if (!h) return [];
+  const slots = [];
+  for (let hr = h.start; hr < h.end; hr++) {
+    slots.push(`${String(hr).padStart(2,'0')}:00`);
+    if (hr + 0.5 < h.end) slots.push(`${String(hr).padStart(2,'0')}:30`);
+  }
+  return slots;
+}
+
+function renderCalendar() {
+  const cal = document.getElementById('calendar');
+  const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+  let html = `
+    <div class="cal-header">
+      <button class="cal-nav" id="calPrev">‹</button>
+      <span class="cal-month">${MONTHS[viewMonth]} ${viewYear}</span>
+      <button class="cal-nav" id="calNext">›</button>
+    </div>
+    <div class="calendar-grid">
+      ${DAYS.map(d => `<div class="cal-day-name">${d}</div>`).join('')}
+  `;
+
+  for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(viewYear, viewMonth, d);
+    const dateStr = fmt(date);
+    const isPast = date < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const isSelected = dateStr === selectedDate;
+    const isToday = dateStr === fmt(now);
+    const dayOfWeek = date.getDay();
+    const hasHours = HOURS_BY_DAY[dayOfWeek] !== undefined;
+
+    let cls = 'cal-day';
+    if (isPast || !hasHours) cls += ' disabled';
+    else cls += ' available';
+    if (isSelected) cls += ' selected';
+    if (isToday) cls += ' today';
+
+    html += `<div class="${cls}" data-date="${dateStr}" data-dow="${dayOfWeek}">${d}</div>`;
+  }
+
+  html += `</div>`;
+  cal.innerHTML = html;
+
+  document.getElementById('calPrev').onclick = () => { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderCalendar(); };
+  document.getElementById('calNext').onclick = () => { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderCalendar(); };
+
+  cal.querySelectorAll('.cal-day:not(.disabled):not(.empty)').forEach(el => {
+    el.onclick = () => {
+      selectedDate = el.dataset.date;
+      selectedTime = null;
+      renderCalendar();
+      renderTimeSlots(parseInt(el.dataset.dow));
+    };
+  });
+}
+
+function renderTimeSlots(dayOfWeek) {
+  const section = document.getElementById('timeSlotSection');
+  const container = document.getElementById('timeSlots');
+  const label = document.getElementById('slotDayLabel');
+  section.style.display = 'block';
+
+  const slots = generateTimeSlots(dayOfWeek);
+  const booked = BOOKED[selectedDate] || [];
+
+  if (slots.length === 0) {
+    container.innerHTML = `<div class="no-slots">No slots available for this day.</div>`;
+    return;
+  }
+
+  const d = new Date(selectedDate + 'T12:00:00');
+  label.textContent = `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} — choose a time:`;
+
+  container.innerHTML = slots.map(t => {
+    const isBooked = booked.includes(t);
+    const isSel = t === selectedTime;
+    return `<div class="time-slot${isBooked?' booked':''}${isSel?' selected':''}" data-time="${t}"${isBooked?' title="Already booked"':''}>${t}</div>`;
+  }).join('');
+
+  container.querySelectorAll('.time-slot:not(.booked)').forEach(el => {
+    el.onclick = () => { selectedTime = el.dataset.time; renderTimeSlots(dayOfWeek); };
+  });
+}
+
+renderCalendar();
+
+/* ── FORM SUBMIT ── */
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const consultType = document.getElementById('consultType').value;
+  const err = document.getElementById('errorAlert');
+  const ok = document.getElementById('successAlert');
+  err.style.display = 'none'; ok.style.display = 'none';
+
+  if (!fname || !lname || !phone || !consultType || !selectedDate || !selectedTime) {
+    err.style.display = 'flex'; err.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    return;
+  }
+
+  // Mark slot as booked in local simulation
+  if (!BOOKED[selectedDate]) BOOKED[selectedDate] = [];
+  BOOKED[selectedDate].push(selectedTime);
+
+  // Show success
+  ok.style.display = 'flex'; ok.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  this.reset(); selectedDate = null; selectedTime = null;
+  document.getElementById('timeSlotSection').style.display = 'none';
+  renderCalendar();
+
+  // In production: send to backend / email API here
+  console.log('Booking:', { fname, lname, phone, consultType, date: selectedDate, time: selectedTime });
+});
+</script>
+</body>
+</html>
